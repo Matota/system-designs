@@ -58,6 +58,16 @@ A collection of comprehensive system design documents for large-scale distribute
 - Deployment strategy via EAS (Expo Application Services)
 - Complete infrastructure monitoring with Sentry and Firebase
 
+### [AI Support Assistant](./SUPPORT_ASSISTANT_SYSTEM_DESIGN.md)
+**Built in:** [Matota/support-assistant](https://github.com/Matota/support-assistant)  
+**Tech Stack:** Python, FastAPI, PostgreSQL with pgvector, Helm, Kubernetes  
+**Highlights:**
+- Reply drafts with a quoted source for each paragraph, checked by code and approved by a person
+- Search that filters by permission before it ranks
+- PostgreSQL as document store, vector store and queue
+- Personal data hidden before the AI provider sees a ticket
+- Installed in the customer's own cloud
+- Measured search times, known gaps, and what to change as it grows
 
 ## 🎯 Purpose
 
