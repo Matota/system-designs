@@ -58,6 +58,43 @@ A collection of comprehensive system design documents for large-scale distribute
 - Deployment strategy via EAS (Expo Application Services)
 - Complete infrastructure monitoring with Sentry and Firebase
 
+### [AI Support Assistant](./SUPPORT_ASSISTANT_SYSTEM_DESIGN.md)
+**Built in:** [Matota/support-assistant](https://github.com/Matota/support-assistant)  
+**Tech Stack:** Python, FastAPI, PostgreSQL with pgvector, Helm, Kubernetes  
+**Highlights:**
+- Reply drafts with a quoted source for each paragraph, checked by code and approved by a person
+- Search that filters by permission before it ranks
+- PostgreSQL as document store, vector store and queue
+- Personal data hidden before the AI provider sees a ticket
+- Installed in the customer's own cloud
+- Measured search times, known gaps, and what to change as it grows
+
+### [Late-Delivery Data Pipeline](./LATE_DELIVERY_PIPELINE_DESIGN.md)
+**Status:** Design only, planned as the next project  
+**Scale:** 50 brands, 100K parcels a day  
+**Tech Stack:** S3, EventBridge, Fargate, PostgreSQL, dbt, Cognito, Slack  
+**Highlights:**
+- One mapping file for each carrier, and bad rows kept with a reason
+- Row-level security between brands, with the mistakes that break it
+- Files that arrive twice, late or in the wrong order
+
+### [Webhook Integration Hub](./WEBHOOK_INTEGRATION_HUB_DESIGN.md)
+**Status:** Design only  
+**Scale:** 200 customers, 2M events a day  
+**Tech Stack:** PostgreSQL as the queue, Standard Webhooks  
+**Highlights:**
+- Retries over three days, and a pause for broken endpoints
+- Fair shares, so that one customer's million events do not delay the others
+- Replay, and why receivers may ignore it
+
+### [Permission-Aware Enterprise Search](./ENTERPRISE_SEARCH_DESIGN.md)
+**Status:** Design only  
+**Scale:** 20K employees, 2M documents  
+**Tech Stack:** PostgreSQL for permissions, OpenSearch for words and vectors  
+**Highlights:**
+- Permissions stored by place, so that a folder or group change takes effect at once
+- A filter inside the search, and a second check after it
+- Ways to leak a document without showing it
 
 ## 🎯 Purpose
 
